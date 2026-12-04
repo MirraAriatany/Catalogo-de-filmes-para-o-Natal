@@ -1,0 +1,284 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#294d3e">
+
+  <title>Christmas Movie Club</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">EDIÇÃO ESPECIAL · NATAL</div>
+
+    <h1>Christmas <span>Movie</span> Club <span class="sparkle">✦</span></h1>
+
+    <p>
+      Um lugar para descobrir, compartilhar e guardar
+      histórias para assistir neste Natal.
+    </p>
+
+    <div class="hero-meta">
+      <span id="totalMovies">0 títulos</span>
+      <span>•</span>
+      <span>Uma comunidade, muitas histórias</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <nav class="tabs" aria-label="Seções do catálogo">
+    <button class="tab active" data-tab="catalog">🎬 Catálogo</button>
+    <button class="tab" data-tab="mylist">♡ Minha lista</button>
+    <button class="tab" data-tab="about">✦ Sobre o clube</button>
+  </nav>
+
+  <!-- CATÁLOGO -->
+  <section id="catalog" class="view active">
+
+    <div class="section-heading">
+      <div>
+        <p class="kicker">DESCUBRA SUA PRÓXIMA MARATONA</p>
+        <h2>Catálogo de Natal</h2>
+        <p class="muted">
+          Explore a coleção ou acrescente uma descoberta sua.
+        </p>
+      </div>
+
+      <button class="button primary" id="openAdd">
+        ＋ Adicionar título
+      </button>
+    </div>
+
+    <div class="toolbar">
+      <input id="search" type="search"
+        placeholder="Buscar título, gênero ou descrição…">
+
+      <select id="typeFilter">
+        <option value="all">Filmes e séries</option>
+        <option value="Filme">Filmes</option>
+        <option value="Série">Séries</option>
+      </select>
+
+      <select id="platformFilter">
+        <option value="all">Todas as plataformas</option>
+        <option>Netflix</option>
+        <option>Prime Video</option>
+        <option>Disney+</option>
+        <option>Outra</option>
+        <option>A confirmar</option>
+      </select>
+
+      <select id="sortFilter">
+        <option value="newest">Adicionados recentemente</option>
+        <option value="az">Ordem alfabética</option>
+        <option value="rating">Melhor avaliação</option>
+      </select>
+    </div>
+
+    <div id="connectionNotice" class="notice warning">
+      Conecte o banco de dados para ativar o catálogo compartilhado.
+    </div>
+
+    <div id="catalogGrid" class="movie-grid"></div>
+  </section>
+
+  <!-- MINHA LISTA -->
+  <section id="mylist" class="view">
+
+    <div class="section-heading">
+      <div>
+        <p class="kicker">SUA MARATONA PARTICULAR</p>
+        <h2>Minha lista ♡</h2>
+        <p class="muted">
+          Esta lista é privada neste navegador e não exige cadastro.
+        </p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <strong id="myTotal">0</strong>
+        <span>Salvos</span>
+      </div>
+
+      <div class="stat">
+        <strong id="myPending">0</strong>
+        <span>Quero assistir</span>
+      </div>
+
+      <div class="stat">
+        <strong id="myWatched">0</strong>
+        <span>Assistidos</span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input id="mySearch" type="search"
+        placeholder="Buscar na minha lista…">
+
+      <select id="myStatus">
+        <option value="all">Todos os status</option>
+        <option>Quero assistir</option>
+        <option>Assistindo</option>
+        <option>Assistido</option>
+      </select>
+    </div>
+
+    <div id="myGrid" class="movie-grid"></div>
+  </section>
+
+  <!-- SOBRE O CLUBE -->
+  <section id="about" class="view">
+
+    <div class="about-card">
+      <p class="kicker">BEM-VINDO AO CLUBE</p>
+
+      <h2>
+        O Natal fica melhor quando compartilhamos histórias.
+      </h2>
+
+      <p>
+        O Christmas Movie Club é um catálogo colaborativo.
+        Você pode descobrir títulos adicionados por outras pessoas
+        e contribuir com filmes e séries que merecem entrar na maratona.
+      </p>
+
+      <div class="about-points">
+        <div>
+          🎄 <b>Aberto a todos</b>
+          <span>Não é necessário criar uma conta para consultar ou contribuir.</span>
+        </div>
+
+        <div>
+          🍿 <b>Feito em comunidade</b>
+          <span>Novos títulos ficam disponíveis para todos depois do cadastro.</span>
+        </div>
+
+        <div>
+          ♡ <b>Sua lista é sua</b>
+          <span>Favoritos e status ficam salvos apenas neste navegador.</span>
+        </div>
+      </div>
+
+      <p class="small muted">
+        As plataformas, notas e opções de áudio podem mudar.
+        Confirme as informações no serviço de streaming antes de assistir.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    Feito com espírito natalino ✦ Christmas Movie Club
+  </footer>
+
+</main>
+
+<!-- FORMULÁRIO DE CADASTRO -->
+<dialog id="addDialog">
+
+  <form id="addForm" method="dialog" class="dialog-content">
+
+    <div class="dialog-head">
+      <div>
+        <p class="kicker">NOVA DESCOBERTA</p>
+        <h2>Adicionar ao catálogo</h2>
+      </div>
+
+      <button type="button" id="closeDialog">✕</button>
+    </div>
+
+    <p class="muted small">
+      O título ficará visível para todas as pessoas.
+      Confira os dados antes de publicar.
+    </p>
+
+    <label>
+      Nome do filme ou série *
+      <input name="title" required maxlength="120" placeholder="Ex.: Klaus">
+    </label>
+
+    <label>
+      Tipo
+      <select name="kind">
+        <option>Filme</option>
+        <option>Série</option>
+      </select>
+    </label>
+
+    <label>
+      Ano
+      <input name="year" type="number" min="1900" max="2100">
+    </label>
+
+    <label>
+      Sinopse
+      <textarea name="synopsis" maxlength="700" rows="3"></textarea>
+    </label>
+
+    <label>
+      Gênero
+      <input name="genre" maxlength="80">
+    </label>
+
+    <label>
+      Streaming
+      <select name="platform">
+        <option value="">A confirmar</option>
+        <option>Netflix</option>
+        <option>Prime Video</option>
+        <option>Disney+</option>
+        <option>Outra</option>
+      </select>
+    </label>
+
+    <label>
+      Avaliação (0 a 5)
+      <input name="rating" type="number" min="0" max="5" step="0.1">
+    </label>
+
+    <label>
+      Áudio
+      <select name="audio">
+        <option value="">Não informado</option>
+        <option>Português dublado</option>
+        <option>Original legendado</option>
+        <option>Ambos</option>
+      </select>
+    </label>
+
+    <label>
+      Link do título
+      <input name="url" type="url" placeholder="https://…">
+    </label>
+
+    <div class="dialog-actions">
+      <button type="button" id="cancelAdd">Cancelar</button>
+      <button type="submit" id="submitAdd">Publicar título</button>
+    </div>
+
+    <p id="formMessage" role="status"></p>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
